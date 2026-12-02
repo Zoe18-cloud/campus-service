@@ -35,6 +35,18 @@ npm install
 node src/server.js
 
 
+```markdown
+## 快速启动
+需要本地提前安装 Node.js、MySQL8.0、Python3
+
+### 后端服务
+```bash
+cd backend
+npm install
+# 修改 .env 文件中数据库、JWT配置
+node src/server.js
+```
+
 ## 接口文档
 基础地址：`http://localhost:3000/api`
 认证方式：部分接口需要在请求头携带 token：`Authorization: Bearer {token}`
@@ -50,7 +62,7 @@ node src/server.js
   "password": "123456",
   "phone": "13800138000"
 }
-
+```
 - 返回示例：
 ```json
 {
