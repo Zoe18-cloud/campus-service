@@ -33,3 +33,71 @@ cd backend
 npm install
 # 修改 .env 文件中数据库、JWT配置
 node src/server.js
+
+
+
+## 接口文档
+基础地址：`http://localhost:3000/api`
+认证方式：部分接口需要在请求头携带 token：`Authorization: Bearer {token}`
+
+### 用户模块
+1. 用户注册
+- 请求方式：POST
+- 路径：/user/register
+- 请求体：
+```json
+{
+  "username": "test",
+  "password": "123456",
+  "phone": "13800138000"
+}
+```
+- 返回示例：
+```json
+{
+  "code": 200,
+  "msg": "注册成功",
+  "data": {}
+}
+```
+
+2. 用户登录
+- 请求方式：POST
+- 路径：/user/login
+- 请求体：
+```json
+{
+  "username": "test",
+  "password": "123456"
+}
+```
+- 返回示例：
+```json
+{
+  "code": 200,
+  "msg": "登录成功",
+  "data": {
+    "token": "xxxx.xxxx.xxxx",
+    "username": "test"
+  }
+}
+```
+
+3. 获取用户列表（测试接口）
+- 请求方式：GET
+- 路径：/user/list
+- 请求头：Authorization: Bearer {token}
+- 返回：用户数组
+
+## 自动化测试说明
+使用 Python + Pytest 编写接口自动化用例，搭配 Allure 生成测试报告。
+测试目录：`backend/test/`
+执行命令：
+```bash
+pytest
+```
+
+## 后续待开发模块
+- 失物招领模块（发布、查询、认领）
+- 校园公告模块
+```
