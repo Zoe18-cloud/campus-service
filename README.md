@@ -35,7 +35,6 @@ npm install
 node src/server.js
 
 
-
 ## 接口文档
 基础地址：`http://localhost:3000/api`
 认证方式：部分接口需要在请求头携带 token：`Authorization: Bearer {token}`
@@ -51,7 +50,7 @@ node src/server.js
   "password": "123456",
   "phone": "13800138000"
 }
-```
+
 - 返回示例：
 ```json
 {
