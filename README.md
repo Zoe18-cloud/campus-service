@@ -100,6 +100,56 @@ node src/server.js
 - 请求头：Authorization: Bearer {token}
 - 返回：用户数组
 
+
+### 失物招领模块
+#### 新增失物
+- 请求方式：POST
+- 路径：`/api/lostfound`
+- 请求头：`Authorization: Bearer {token}`
+- 请求体：
+```json
+{
+  "title": "物品名称",
+  "desc": "物品描述",
+  "place": "地点",
+  "type": 1,
+  "time": "2026-12-02 19:00:00",
+  "img_url": "",
+  "status": 0
+}
+```
+- 返回：`code:200` 成功
+
+#### 查询失物列表
+- 请求方式：GET
+- 路径：`/api/lostfound`
+- 请求头：`Authorization: Bearer {token}`
+- 返回：列表数据
+
+#### 修改失物信息
+- 请求方式：PUT
+- 路径：`/api/lostfound/:id`
+- 请求头：`Authorization: Bearer {token}`
+- 请求体：
+```json
+{
+  "title": "测试校园卡丢失",
+  "desc": "白色校园卡，在图书馆遗失",
+  "place": "图书馆三楼",
+  "type": 1,
+  "time": "2026-12-02 19:00:00",
+  "img_url": "",
+  "status": 0
+}
+```
+- 返回：`code:200` 修改成功
+
+#### 删除失物
+- 请求方式：DELETE
+- 路径：`/api/lostfound/:id`
+- 请求头：`Authorization: Bearer {token}`
+- 返回：`code:200` 删除成功
+
 ## 自动化测试说明
 使用 Python + Pytest 编写接口自动化用例，搭配 Allure 生成测试报告。
 测试目录：`backend/test/`
@@ -107,8 +157,38 @@ node src/server.js
 ```bash
 pytest
 ```
+- 测试流程：登录获取 token → 携带 token 依次执行失物招领增、查、改、删回归
+- 报告生成命令示例：
+```bash
+pytest --alluredir=allure-results
+allure serve allure-results
+```
 
 ## 后续待开发模块
 - 失物招领模块（发布、查询、认领）
 - 校园公告模块
+
+## 项目目录结构
 ```
+backend
+├── src
+│   ├── config        # 数据库、环境配置
+│   ├── controllers   # 控制器业务逻辑
+│   ├── routes        # 路由定义
+│   ├── sql           # 数据库初始化脚本
+│   ├── app.js        # 主应用
+│   └── server.js     # 服务入口
+├── test              # pytest 自动化测试脚本
+├── .env              # 环境变量（数据库、密钥）
+├── .gitignore
+└── package.json
+```
+
+## 技术亮点
+1. 基于 Express 搭建 RESTful 风格接口，使用 JWT 实现接口鉴权
+2. MySQL 存储业务数据，使用连接池优化数据库访问
+3. 接口增加限流、跨域处理，提升接口稳定性
+4. 配套 Pytest 接口自动化回归 + Allure 可视化测试报告
+5. Git 版本管理，规范提交记录，适合测开简历项目
+```
+
