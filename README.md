@@ -150,18 +150,30 @@ node src/server.js
 - 请求头：`Authorization: Bearer {token}`
 - 返回：`code:200` 删除成功
 
-## 自动化测试说明
-使用 Python + Pytest 编写接口自动化用例，搭配 Allure 生成测试报告。
-测试目录：`backend/test/`
-执行命令：
+## 🧪 自动化测试（Pytest + Allure）
+### 前置条件
+1. 启动后端服务：`npm run dev`
+2. 确保 MySQL 正常运行，数据库和表已初始化
+3. 安装依赖
 ```bash
-pytest
+pip install pytest requests allure-pytest
 ```
-- 测试流程：登录获取 token → 携带 token 依次执行失物招领增、查、改、删回归
-- 报告生成命令示例：
+
+### 运行全部测试用例
 ```bash
-pytest --alluredir=allure-results
+pytest test/
+```
+
+### 生成 Allure 可视化测试报告
+```bash
+pytest test/ --alluredir=allure-results
 allure serve allure-results
+```
+
+测试范围：
+- 用户模块：注册、登录、获取用户列表
+- 失物招领模块：新增、查询、修改、删除招领信息
+
 ```
 
 ## 后续待开发模块
